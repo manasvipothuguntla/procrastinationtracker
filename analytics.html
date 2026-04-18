@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Analytics</h2>
+
+<canvas id="myChart"></canvas>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const ctx = document.getElementById('myChart');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Completed', 'Pending'],
+            datasets: [{
+                data: [{{ done }}, {{ pending }}],
+                backgroundColor: ['#ff2e63', '#444']
+            }]
+        }
+    });
+
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="section-title">Your Tasks</h2>
+
+<div class="grid">
+    {% for task in tasks %}
+    <div class="card {% if task['completed'] %}done{% endif %}">
+        <h3>{{ task['title'] }}</h3>
+        <p class="status">
+            {% if task['completed'] %}Completed{% else %}In Progress{% endif %}
+        </p>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

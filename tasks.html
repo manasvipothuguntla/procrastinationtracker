@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="section-title">Manage Tasks</h2>
+
+<form action="/add" method="POST" class="task-form">
+    <input type="text" name="title" placeholder="What needs to be done?" required>
+    <button>Add Task</button>
+</form>
+
+<div class="task-list">
+    {% for task in tasks %}
+    <div class="task {% if task['completed'] %}done{% endif %}">
+        <span>{{ task['title'] }}</span>
+
+        <div class="actions">
+            <a href="/update/{{ task['id'] }}">✔</a>
+            <a href="/delete/{{ task['id'] }}">✖</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
